@@ -1,0 +1,55 @@
+#kelola-peserta [hidden], .navigation a[hidden], .bottom-navigation a[hidden] { display:none !important }
+#counts, .member-tools, #people li { display:grid; gap:.6rem; align-items:center }
+#counts { grid-template-columns:repeat(4,1fr); margin:.75rem 0 }
+#counts button { background:#f2f6f1; color:var(--green); border:1px solid var(--line); padding:.65rem .25rem; border-radius:.7rem; cursor:pointer; font-size:.84rem }
+#counts strong { display:block; font: bold 1.65rem Georgia,serif; margin-bottom:.2rem }
+#counts [aria-pressed=true] { color:white; background:var(--green) }
+.member-tools { grid-template-columns:2fr 1fr auto; margin-top:1rem }
+.member-tools :is(input,select) { min-width:0; width:100%; font:inherit; border:1px solid var(--line); padding:.65rem; border-radius:.5rem; background:white; color:inherit }
+#people { padding:0; margin:0 }
+#people li { grid-template-columns:minmax(0,1fr) auto auto; padding:.85rem .2rem; border-top:1px solid var(--line); overflow-wrap:anywhere }
+#people small, #person dt, #list-message { display:block; margin:.3rem 0; color:var(--muted); font-size:.85rem }
+#list-message { margin:1rem 0 .5rem }
+#people span { padding:.35rem .6rem; font-size:.8rem; border-radius:1rem; background:#eee }
+#people .TERKIRIM { background:#def2e6; color:#064739 }
+#people .DRAF { background:#fff1cd; color:#77410a }
+#person { border:none; border-radius:1rem; width:min(92%,32rem); color:var(--ink); overflow-wrap:anywhere }
+#person::backdrop { background:#042d26aa }
+
+#person dd { margin:0 0 1rem; white-space:pre-wrap }
+@media(max-width:40rem) {
+  #counts, .member-tools { grid-template-columns:1fr 1fr }
+  #find-person { grid-column:1/-1 }
+  #people li { grid-template-columns:1fr auto }
+  #people li div { grid-column:1/-1 }
+  #people span { justify-self:start }
+}
+@media print {
+  body:has(#kelola-peserta:not([hidden])) > :not(.individual-drh) {display:none!important}
+}
+#person .person-pdf {width:100%;margin-bottom:.65rem}
+#person .person-pdf+p:not(:empty) {margin:.3rem 0 .8rem;font-size:.88rem}
+
+#person {padding:0;max-height:90dvh;box-shadow:0 22px 60px #062f2966}
+.person-header {display:flex;justify-content:space-between;align-items:center;padding:1rem 1.3rem;color:white;background:linear-gradient(105deg,#063c32 30%,#073e3466),url('../images/wonosobo.svg') right 75%/65% auto no-repeat,#073e34}
+.person-header h2 {font: bold 1.4rem Georgia,serif}
+.person-header button {border:1px solid #ffffff66;border-radius:2rem;background:#073e34aa;color:white;padding:.65rem 1rem;cursor:pointer}
+#person-info {padding:1.3rem}
+.person-id,.person-account,.person-progress>div {display:flex;align-items:center;gap:.9rem}
+.person-id>span {background:#e4f1e9;color:var(--green);font-weight:700;border-radius:50%;display:grid;place-items:center;width:3.4rem;height:3.4rem;flex:none}
+.person-id h3 {margin:0;font-size:1.22rem;color:var(--green)}
+.person-id p,.person-progress small {color:var(--muted);font-size:.88rem}
+.person-account,.person-progress>div {justify-content:space-between;color:var(--green)}
+.person-account {margin:1rem 0;font-size:.92rem}
+.person-account strong {padding:.25rem .8rem;color:#065b40;background:#def4e6;border-radius:2rem;font-size:.8rem}
+.person-account.inactive strong {color:#804212;background:#fff1d4}
+.person-progress {padding:1rem;background:#f2f7f3;border-radius:.85rem;margin-bottom:1rem}
+.person-progress progress {width:100%;accent-color:#14624d;height:.7rem;display:block;margin:.65rem 0}
+#person .button {cursor:pointer;border-radius:.7rem;min-height:2.75rem}
+.person-reset {border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+.person-reset summary {cursor:pointer;color:#903531;font-weight:650}
+.person-reset form {display:grid;gap:.75rem;margin-top:.8rem;font-size:.9rem}
+.person-reset button {background:#89312e}
+.person-reset code {user-select:all;display:block;font-size:1rem;background:#fff4d7;padding:.8rem;border-radius:.55rem}
+.person-reset p:empty {display:none}
+@media print {#person,.person-reset {display:none!important}}

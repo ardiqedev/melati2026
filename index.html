@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073e34">
+  <title>Melati Madya</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icons/pwa-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <link rel="stylesheet" href="./assets/css/dashboard.css?v=19">
+  <link rel="stylesheet" href="./assets/css/account.css?v=3">
+  <link rel="stylesheet" href="./assets/css/admin-members.css?v=15">
+  <link rel="stylesheet" href="./assets/css/drh.css">
+  <link rel="stylesheet" href="./assets/css/attendance.css?v=2">
+  <link rel="stylesheet" href="./assets/css/news.css">
+  <link rel="stylesheet" href="./assets/css/drh-print.css?v=15">
+  <link rel="stylesheet" href="./assets/css/certificate.css">
+  <link rel="stylesheet" href="./assets/css/drh-table.css?v=15">
+  <script defer src="./core/navigation.js?v=19"></script>
+  <script defer src="./core/config.js"></script>
+  <script defer src="./core/api.js?v=18"></script>
+  <script defer src="./modules/auth-session.js?v=8"></script>
+  <script defer src="./modules/profile-photo.js"></script>
+  <script defer src="./modules/drh.js"></script>
+  <script defer src="./modules/admin-members.js?v=16"></script>
+  <script defer src="./modules/drh-table.js?v=15"></script>
+  <script defer src="./modules/account-preview.js?v=17"></script>
+  <script defer src="./modules/attendance.js?v=19"></script>
+  <script defer src="./modules/news.js"></script>
+  <script defer src="./modules/drh-print.js?v=16"></script>
+  <script defer src="./modules/certificate.js"></script>
+  <script defer src="./core/pwa.js"></script>
+</head>
+<body class="session-pending">
+  <header class="header">
+    <div class="container header-row">
+      <a class="brand" href="#beranda">
+        <img class="brand-icon" src="./assets/icons/favicon.png" width="30" height="30" alt="">
+        Melati Madya
+      </a>
+      <button class="button header-logout" id="account-logout" type="button" hidden>Keluar</button>
+    </div>
+  </header>
+  <main class="container layout">
+    <nav aria-label="Menu utama" class="navigation">
+      <a href="#beranda" aria-current="page">Beranda</a>
+      <button class="quick-scan" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#qr-code"></use></svg>Scan QR</button>
+      <a id="admin-member-link" href="#kelola-peserta" hidden>Data Peserta</a>
+      <a href="#profil">Profil Saya</a>
+    </nav>
+    <div class="page-content">
+      <header class="login-identity">
+        <img class="login-logo" src="./assets/icons/pwa-192.png" width="92" height="92" alt="">
+        <p class="login-brand">Melati Madya</p>
+        <p class="login-event">Baitul Arqam Madya</p>
+        <p class="login-organization">Pimpinan Wilayah Pemuda Muhammadiyah<br>Jawa Tengah</p>
+        <p class="login-location">Wonosobo</p>
+      </header>
+      <p id="startup-session-status" role="status">Memeriksa sesi…</p>
+      <section id="beranda" class="view" hidden>
+        <div class="hero">
+          <h1>Melati Madya <span>Baitul Arqam Madya &middot; Wonosobo</span></h1>
+          <p>PW Pemuda Muhammadiyah Jawa Tengah</p>
+          <div class="home-profile">
+            <a class="home-avatar" href="#profil" aria-label="Buka Profil Saya">
+              <svg id="home-avatar-icon" class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#user-round"></use></svg>
+            </a>
+            <div>
+              <p id="home-greeting">Assalamu’alaikum!</p>
+            </div>
+          </div>
+        </div>
+        <div class="home-menu" id="menu-peserta" hidden>
+          <h2>Beranda Peserta</h2>
+          <div id="news-home"></div>
+          <div class="home-grid">
+            <a href="#kelola-peserta" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#users"></use></svg>
+              <strong>Data Peserta</strong>
+            </a>
+            <a href="#profil" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#file-text"></use></svg>
+              <strong>DRH Saya</strong>
+            </a>
+            <a href="#jadwal" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#calendar-days"></use></svg>
+              <strong>Jadwal &amp; Hasil Absen</strong>
+            </a>
+            <a href="#pengumuman" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#megaphone"></use></svg>
+              <strong>Pengumuman</strong><small id="news-count" hidden></small></a>
+            <div class="home-tile home-documents">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#download"></use></svg>
+              <strong><a href="#cetak-drh">Cetak DRH</a> <a href="#sertifikat">Sertifikat</a></strong></div>
+            <a href="#progres-absen" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#sprout"></use></svg>
+              <strong>Progres Absen</strong>
+            </a>
+          </div>
+          <p class="home-note">Syarat kelulusan untuk sertifikat adalah kehadiran minimal 80%.</p>
+        </div>
+        <div class="home-menu" id="menu-admin" hidden>
+          <h2>Beranda Admin</h2>
+          <div class="home-grid">
+            <a href="#kelola-peserta" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#users"></use></svg>
+              <strong>Data Peserta</strong>
+            </a>
+            <a href="#rekap-drh" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#file-text"></use></svg>
+              <strong>Rekap DRH</strong>
+            </a>
+            <a href="#kelola-jadwal" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#calendar-days"></use></svg>
+              <strong>Jadwal &amp; Materi</strong>
+            </a>
+            <a href="#absen-manual" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#user-round"></use></svg>
+              <strong>Absen Manual</strong>
+            </a>
+            <a href="#rekap-absen" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#grid-2x2"></use></svg>
+              <strong>Rekap Absen</strong>
+            </a>
+            <a href="#pengumuman" class="home-tile">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#megaphone"></use></svg>
+              <strong>Kelola Pengumuman</strong></a>
+          </div>
+        </div>
+        <footer class="dashboard-footer">
+          <p>Dikembangkan oleh <strong>are_d</strong> · <a href="https://qedstack.com/" target="_blank" rel="noopener noreferrer">qedstack.com</a></p>
+        </footer>
+      </section>
+      <section id="sertifikat" class="view" hidden>
+        <header class="member-feature-heading"><h1>Sertifikat</h1><p>Melati Madya · Wonosobo</p></header>
+        <div class="member-feature-card">
+          <div class="drh-print-tools">
+            <a href="#beranda">← Beranda</a>
+            <a href="#progres-absen">Progres absen</a>
+            <a href="#cetak-drh">Cetak DRH</a>
+            <button class="button" id="cert-check">Periksa ulang</button>
+            <button class="button" id="cert-print" disabled>Cetak / Simpan PDF</button>
+          </div>
+          <p id="cert-status" role="status"></p>
+          <small id="cert-help" hidden>Pilih Simpan sebagai PDF, kertas A4 lanskap, dan matikan header serta footer browser.</small>
+        </div>
+        <div id="cert-preview" hidden>
+          <article class="cert-sheet">
+            <div class="cert-issuer">Pimpinan Wilayah Pemuda Muhammadiyah Jawa Tengah</div>
+            <h2>Sertifikat</h2>
+            <div class="cert-sub">Kelulusan</div>
+            <p>Diberikan kepada</p>
+            <strong id="cert-name"></strong>
+            <p>atas kelulusan dalam pelatihan</p>
+            <h3>Baitul Arqam Madya</h3>
+            <div class="cert-event">Melati Madya · Wonosobo, 23–25 Desember 2026</div>
+            <p id="cert-result"></p>
+            <svg class="cert-land" viewBox="0 0 1000 145" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="500" cy="122" r="62" fill="none" stroke="#cea857"/>
+              <circle cx="500" cy="122" r="51" fill="#e9bd66"/>
+              <path fill="#bfd4bc" d="M0 33L63 54 148 34 237 70 310 41 405 89 473 96 545 88 616 61 680 80 758 44 859 65 1000 15V145H0Z"/>
+              <path fill="#548677" d="M0 64L95 27 146 8 192 34 292 72 386 99 520 124 651 90 744 61 841 4 915 51 1000 37V145H0Z"/>
+              <path fill="#27604f" d="M0 84Q100 57 246 94T515 132Q640 84 731 91T1000 60V145H0Z"/>
+              <path fill="#073e34" d="M0 65Q188 132 427 123T721 115Q850 107 1000 77V145H0Z"/>
+              <path stroke="#ddb568" fill="none" d="M0 83Q200 140 467 130T1000 94"/>
+            </svg>
+          </article>
+        </div>
+      </section>
+      <section id="cetak-drh" class="view" hidden>
+        <header class="member-feature-heading"><h1>Cetak DRH</h1><p>Pratinjau dokumen pribadi · A4</p></header>
+        <div class="member-feature-card">
+          <div class="drh-print-tools">
+            <a href="#beranda">← Beranda</a><a href="#profil">Edit DRH</a>
+            <a class="button" href="#sertifikat">Buka sertifikat</a>
+            <button class="button" id="drh-reload">Muat ulang</button>
+            <button class="button" id="drh-print" disabled>Cetak / Simpan PDF</button>
+          </div>
+          <p id="drh-print-status" role="status"></p>
+          <small>Pilih Simpan sebagai PDF, kertas A4, orientasi potret. Matikan header dan footer browser. Simpan dokumen di perangkat pribadi.</small>
+        </div>
+        <article id="drh-paper" class="drh-paper"></article>
+      </section>
+      <section id="pengumuman" class="view" hidden>
+        <header class="member-feature-heading">
+          <h1 id="news-heading">Pengumuman</h1>
+          <p>Melati Madya · Wonosobo</p>
+        </header>
+        <div class="member-feature-card">
+          <div class="news-tools">
+            <a href="#beranda">← Beranda</a>
+            <button class="button" id="news-refresh">Muat ulang</button>
+            <button class="button" id="news-add" hidden>+ Pengumuman</button>
+          </div>
+          <p role="status" id="news-message"></p>
+          <div id="news-list"></div>
+        </div>
+        <dialog id="news-editor" class="app-dialog" aria-labelledby="news-title">
+          <form id="news-form">
+            <h2 id="news-title">Pengumuman</h2>
+            <label>Judul<input name="title" maxlength="120" required></label>
+            <label>Isi pengumuman<textarea name="body" rows="6" maxlength="4000" required></textarea></label>
+            <label>Tautan atau lampiran Drive<input type="url" name="url" placeholder="https://" maxlength="2048"></label>
+            <small>Pastikan peserta memiliki izin membuka lampiran.</small>
+            <label><input type="checkbox" name="pinned"> Sematkan di beranda peserta</label>
+            <label><input type="checkbox" name="active"> Aktif dan terlihat oleh peserta</label>
+            <p role="status"></p>
+            <div class="news-tools">
+              <button type="button" class="button" id="news-cancel">Batal</button>
+              <button class="button" type="submit">Simpan</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+      <section id="absensi" class="view" hidden>
+        <header class="member-feature-heading">
+          <div class="att-nav">
+            <a href="#beranda">← Beranda</a>
+            <button type="button" id="att-refresh"><svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#refresh-cw"></use></svg>Muat ulang</button>
+          </div>
+          <h1 id="att-title">Kehadiran</h1>
+          <p>Melati Madya &nbsp;·&nbsp; Wonosobo</p>
+        </header>
+        <div class="att-content">
+          <p id="att-message" role="status"></p>
+          <div id="att-body"></div>
+        </div>
+        <dialog id="att-editor" aria-labelledby="editor-title">
+          <form id="att-form">
+            <h2 id="editor-title">Jadwal kegiatan</h2>
+            <label>Materi atau agenda<input name="title" maxlength="180" required></label>
+            <label>Petugas atau pemateri<input name="staff" maxlength="120"></label>
+            <label>Tanggal mulai<input name="date" type="date" required></label>
+            <div class="att-times"><label>Mulai<input type="time" name="start" required></label><label>Selesai<input type="time" name="end" required></label></div>
+            <small>Jam selesai yang lebih awal berarti selesai keesokan harinya.</small>
+            <label><input type="checkbox" name="required"> Wajib absen dan dihitung untuk kelulusan</label>
+            <p role="status"></p>
+            <div class="att-actions"><button type="button" id="att-cancel" class="button">Batal</button><button class="button" type="submit">Simpan</button></div>
+          </form>
+        </dialog>
+      </section>
+      <section id="tabel-drh" class="view" hidden>
+        <header class="member-feature-heading"><h1>Tabel DRH</h1><p>56 pertanyaan · Hanya DRH terkirim</p></header>
+        <div class="member-feature-card">
+          <div class="matrix-actions">
+            <a href="#rekap-drh">← Rekap DRH</a>
+            <button class="button" id="matrix-refresh">Muat ulang</button>
+          </div>
+          <div class="member-tools">
+            <input type="search" id="matrix-search" placeholder="Cari nama atau NBM" aria-label="Nama atau NBM" autocomplete="off">
+            <select id="matrix-unit" aria-label="Filter utusan"></select>
+            <select id="matrix-jump" aria-label="Lompat ke bagian">
+              <option value="1">A · Data pribadi</option>
+              <option value="26">B · Motivasi</option>
+              <option value="31">C · Orang tua</option>
+              <option value="41">D · Asesmen diri</option>
+              <option value="52">E · Keagamaan dan sosial</option>
+            </select>
+          </div>
+          <p role="status" id="matrix-message"></p>
+          <div tabindex="0" role="region" aria-label="Jawaban peserta, geser untuk melihat kolom lain" id="matrix-scroll"></div>
+        </div>
+      </section>
+      <section id="kelola-peserta" class="view" hidden>
+        <header class="member-feature-heading"><h1>Data Peserta</h1><p>Melati Madya · Wonosobo</p></header>
+        <div class="member-feature-card">
+          <a id="open-recap" href="#rekap-drh" hidden>Lihat Rekap DRH →</a>
+          <div id="rekap" hidden>
+            <h2>Rekap DRH</h2>
+            <div id="counts"></div>
+            <div class="report-buttons">
+              <a href="#tabel-drh" id="matrix-open" class="button" hidden>Tabel lengkap · 56 jawaban</a>
+            </div>
+          </div>
+          <div class="member-tools">
+            <input type="search" id="find-person" aria-label="Cari peserta" autocomplete="off">
+            <select id="unit-filter" aria-label="Utusan"></select>
+            <button class="button" id="reload-list">Muat ulang</button>
+          </div>
+          <p id="list-message" role="status"></p>
+          <ul id="people"></ul>
+        </div>
+        <dialog id="person" aria-labelledby="person-name">
+          <header class="person-header">
+            <h2 id="person-name">Detail peserta</h2>
+            <form method="dialog"><button aria-label="Tutup detail peserta">Tutup ×</button></form>
+          </header>
+          <div id="person-info"></div>
+        </dialog>
+      </section>
+      <section id="profil" class="view panel" hidden>
+        <h1>Profil Saya</h1>
+        <p id="session-status" role="status">Masuk untuk melihat akunmu.</p>
+        <p id="profile-access-notice" role="status">Lengkapi dan kirim daftar riwayat hidup untuk membuka Beranda.</p>
+        <p id="profile-login"><a class="button" href="#masuk">Masuk</a></p>
+        <div id="drh" hidden>
+          <p id="drh-loading" role="status"></p>
+          <button id="drh-reload" class="button" type="button" hidden>Muat ulang</button>
+          <form id="drh-form" autocomplete="off" method="dialog" hidden>
+            <fieldset id="drh-editor">
+              <div class="drh-photo">
+                <div class="drh-avatar">
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#user-round"></use></svg>
+                  <img id="drh-preview" alt="Pratinjau foto profil" hidden>
+                </div>
+                <div>
+                  <strong>Foto profil</strong>
+                  <p>JPG, PNG atau WebP. Foto dikompres di perangkat hingga di bawah 100 KB.</p>
+                  <input id="drh-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                  <button type="button" id="drh-choose" class="button">Pilih foto</button>
+                  <button type="button" id="drh-upload" class="button" hidden>Unggah foto</button>
+                  <button type="button" id="drh-cancel" hidden>Batal</button>
+                  <p role="status" id="drh-photo-status"></p>
+                </div>
+              </div>
+              <div class="drh-overview">
+                <h2>Daftar Riwayat Hidup</h2>
+                <span id="drh-status"></span>
+              </div>
+              <p>Data digunakan untuk pelatihan BAM. Isi data keluarga dengan izin mereka. Tanda * berarti wajib saat dikirim.</p>
+              <nav id="drh-steps" aria-label="Bagian formulir"></nav>
+              <h3 id="drh-title" tabindex="-1"></h3>
+              <p id="drh-progress"></p>
+              <div id="drh-questions"></div>
+              <div class="drh-actions">
+                <button type="button" id="drh-back">Kembali</button>
+                <button type="button" id="drh-save">Simpan draf</button>
+                <button type="button" id="drh-next" class="button">Lanjut</button>
+              </div>
+            </fieldset>
+            <p role="status" id="drh-result"></p>
+          </form>
+        </div>
+      </section>
+      <section id="ganti-password" class="view account-page" hidden>
+        <header class="account-heading">
+          <h1 tabindex="-1">Buat kata sandi baru</h1>
+          <p>Ganti kata sandi sementara untuk melanjutkan.</p>
+        </header>
+        <form id="temporary-password-form" class="panel account-form" method="post">
+          <label>Kata sandi baru<input id="temporary-password-new" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+          <label>Ulangi kata sandi baru<input id="temporary-password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+          <button class="button" type="submit">Simpan dan lanjutkan</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </section>
+      <section id="masuk" class="view account-page login-screen" hidden>
+
+        <form class="panel account-form login-form" method="post" aria-labelledby="login-title">
+          <h1 id="login-title" tabindex="-1">Selamat datang</h1>
+          <p class="form-intro">Masuk dengan akun Melati Madya.</p>
+          <p id="login-session-notice" role="status" hidden></p>
+          <fieldset disabled>
+            <label>Nama pengguna<input id="login-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+            <div class="login-password">
+              <label>Kata sandi<input id="login-password" type="password" autocomplete="current-password" required></label>
+              <button class="login-password-toggle" data-password-toggle type="button" aria-label="Tampilkan kata sandi" aria-controls="login-password">
+                <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#eye"></use></svg>
+              </button>
+            </div>
+            <button class="button" type="submit">Masuk</button>
+          </fieldset>
+          <p class="form-status" role="status"></p>
+          <p class="account-switch">Belum punya akun? <a href="#buat-akun">Buat akun</a></p>
+        </form>
+        <div class="login-install">
+          <button id="pwa-install" class="button login-install-button" type="button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons/lucide.svg#download"></use></svg>
+            Pasang aplikasi
+          </button>
+        </div>
+        <footer class="login-credit">
+          <p>Dikembangkan oleh <strong>are_d</strong></p>
+          <a href="https://qedstack.com/" target="_blank" rel="noopener noreferrer">qedstack.com</a>
+        </footer>
+      </section>
+      <section id="buat-akun" class="view account-page" hidden>
+        <header class="account-heading">
+          <a href="#masuk">← Masuk</a>
+          <h1 tabindex="-1">Buat akun peserta</h1>
+          <p>Daftar sebagai peserta Baitul Arqam Madya.</p>
+        </header>
+        <form id="account-signup-preview" class="panel account-form" method="post" autocomplete="off" aria-describedby="signup-preview">
+          <p id="signup-preview" class="preview-note">Setelah akun tersimpan, gunakan nama pengguna dan kata sandi ini untuk masuk.</p>
+          <fieldset disabled>
+            <label>Nama pengguna<input id="signup-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" aria-describedby="signup-username-hint" required></label>
+            <p id="signup-username-hint" class="field-hint">3–32 karakter. Gunakan huruf, angka, titik, garis bawah, atau tanda hubung.</p>
+            <label>Kata sandi<input type="password" autocomplete="new-password" minlength="8" aria-describedby="signup-password-hint" required></label>
+            <p id="signup-password-hint" class="field-hint">Gunakan minimal 8 karakter dan maksimal 72 byte.</p>
+            <label>Ulangi kata sandi<input type="password" autocomplete="new-password" required></label>
+            <button class="button" type="submit">Buat akun</button>
+          </fieldset>
+          <p class="form-status" role="status"></p>
+          <p class="account-switch">Sudah punya akun? <a href="#masuk">Masuk</a></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <dialog id="signup-success" class="app-dialog signup-success" aria-labelledby="signup-success-title" aria-describedby="signup-success-message">
+    <h2 id="signup-success-title">Akun berhasil dibuat</h2>
+    <p id="signup-success-message">Masuk dengan nama pengguna <strong id="signup-success-username"></strong> dan kata sandi yang baru kamu buat.</p>
+    <button id="signup-success-login" class="button" type="button" autofocus>Masuk</button>
+  </dialog>
+  <dialog id="pwa-install-help" class="app-dialog" aria-labelledby="pwa-install-title">
+    <div class="app-heading">
+      <h2 id="pwa-install-title">Pasang Melati Madya</h2>
+      <form method="dialog">
+        <button class="app-close" aria-label="Tutup petunjuk pemasangan">×</button>
+      </form>
+    </div>
+    <ul class="login-install-instructions">
+      <li data-install-device="desktop"><strong>Chrome.</strong> Klik ikon instal di bilah alamat jika tersedia, atau buka <strong>⋮ → Transmisikan, simpan, dan bagikan → Instal halaman sebagai aplikasi</strong>.</li>
+      <li data-install-device="desktop"><strong>Edge.</strong> Buka <strong>⋯ → Alat lainnya → Aplikasi → Instal situs ini sebagai aplikasi</strong>.</li>
+      <li data-install-device="android" hidden><strong>Android.</strong> Buka menu Chrome atau Edge, pilih opsi pemasangan jika tersedia, lalu konfirmasi. Buka kembali lewat ikon Melati Madya di launcher.</li>
+      <li data-install-device="ios" hidden><strong>Safari di iPhone atau iPad.</strong> Ketuk Bagikan, lalu pilih Tambahkan ke Layar Utama.</li>
+    </ul>
+  </dialog>
+  <nav class="bottom-navigation" aria-label="Navigasi ponsel">
+    <a href="#beranda" aria-current="page"><span aria-hidden="true"><svg class="icon"><use href="./assets/icons/lucide.svg#house"></use></svg></span>Beranda</a>
+    <a class="mobile-schedule" href="#jadwal" hidden><span aria-hidden="true"><svg class="icon"><use href="./assets/icons/lucide.svg#calendar-days"></use></svg></span>Jadwal</a>
+    <button class="quick-scan" hidden><span aria-hidden="true"><svg class="icon"><use href="./assets/icons/lucide.svg#qr-code"></use></svg></span>Scan QR</button>
+    <a id="mobile-admin-link" href="#kelola-peserta" hidden><span aria-hidden="true"><svg class="icon"><use href="./assets/icons/lucide.svg#grid-2x2"></use></svg></span>Peserta</a>
+    <a href="#profil"><span aria-hidden="true"><svg class="icon"><use href="./assets/icons/lucide.svg#user-round"></use></svg></span>Profil Saya</a>
+  </nav>
+</body>
+</html>

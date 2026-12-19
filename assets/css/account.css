@@ -1,0 +1,209 @@
+.account-page {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.account-heading {
+  padding: 1.25rem 1.25rem 2.75rem;
+  border-radius: 1.15rem;
+  background: linear-gradient(120deg, #103f31, #176752);
+  color: white;
+}
+
+.account-heading a { color: white; }
+.account-heading a:focus-visible { outline-color: white; }
+.account-heading h1 { margin-block: .75rem .35rem; }
+.account-heading p { color: #e3f2e9; }
+
+.account-form {
+  position: relative;
+  margin: -1.5rem .65rem 0;
+  box-shadow: 0 .5rem 1.35rem #12473714;
+}
+
+.account-form fieldset { min-width: 0; max-width: none; }
+.account-form legend { padding: 0; margin-bottom: .65rem; color: var(--green); font-weight: 700; }
+.account-form fieldset + fieldset { padding-top: .3rem; margin-top: 1.6rem; }
+.account-form :is(input, select, textarea) { min-height: 2.8rem; background: white; color: var(--ink); }
+.account-form textarea { width: 100%; padding: .65rem; border: 1px solid var(--line); border-radius: .4rem; font: inherit; resize: vertical; }
+.account-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.account-form:not(.preview-checked) :is(input, select, textarea):user-invalid { border-color: var(--red); }
+.account-form .button { min-height: 2.8rem; margin-top: .2rem; cursor: pointer; }
+.account-form .preview-note { margin: 0; padding: .6rem .75rem; border-radius: .55rem; background: #e7f1e9; font-size: .875rem; }
+.account-form .field-hint { margin: -.5rem 0 0; font-size: .875rem; }
+.account-form .form-status:not(:empty) { padding: .65rem .75rem; border-radius: .55rem; background: #e7f1e9; }
+.account-form .form-status:empty { margin: 0; }
+.account-form .account-switch { margin-top: .9rem; text-align: center; }
+.account-form .account-secondary {
+  border-color: var(--green);
+  background: white;
+  color: var(--green);
+}
+.account-switch .account-secondary { display: block; }
+.account-form .account-secondary:hover { background: #e7f1e9; }
+/* Dedicated sign-in layout */
+.login-page { padding-bottom: 0; }
+.login-page .header, .login-page .navigation, .login-page .bottom-navigation { display: none; }
+.session-pending .header, .session-pending .navigation, .session-pending .bottom-navigation { display: none; }
+.session-pending .layout { display: block; padding-block: 2rem; text-align: center; }
+.login-page .layout { display: block; width: 100%; padding: 0; }
+.password-reset-page { padding-bottom: 0; }
+.password-reset-page .navigation, .password-reset-page .bottom-navigation { display: none; }
+.password-reset-page .layout { display: block; }
+.login-identity { display: none; }
+.login-page .page-content {
+  --landscape: url("../images/wonosobo.svg");
+  min-height: calc(100dvh - 1.5rem);
+}
+.login-page .login-identity {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 1.4rem 1rem clamp(8rem, 40vw, 13rem);
+  color: #fffbee;
+  background: var(--green) var(--landscape) center bottom / 100% clamp(8rem, 40vw, 13rem) no-repeat;
+  text-align: center;
+}
+.login-logo { width: 4.2rem; height: auto; }
+.login-brand {
+  font: bold clamp(2.2rem, 8vw, 3.5rem)/1.16 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.login-event {
+  font-weight: 650;
+  color: #f5cd7b;
+  text-transform: uppercase;
+  font-size: .77rem;
+  letter-spacing: .17em;
+  margin-block: .65rem;
+}
+.login-organization { font-size: .91rem; line-height: 1.5; }
+.login-location {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-top: .55rem;
+  font: italic 1.1rem Georgia, serif;
+  color: #f5cd7b;
+}
+.login-location::before, .login-location::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+.login-page .account-page {
+  position: relative;
+  margin: -2rem auto 0;
+  width: min(100% - 1.5rem, 30rem);
+  padding: 1.5rem clamp(1.2rem, 5vw, 2rem);
+  border: 1px solid #143e3112;
+  border-radius: 1.35rem;
+  background: white;
+  box-shadow: 0 .8rem 2.25rem #12473710;
+}
+.login-page .account-form, .login-page .account-heading {
+  color: var(--ink);
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.login-page .account-heading a { color: var(--green); font-size: .9rem; }
+.login-page .account-heading p, .login-page .form-intro { color: var(--muted); margin: .35rem 0 1rem; }
+.login-page h1 { font: bold 2rem/1.15 Georgia, serif; letter-spacing: -.035em; color: var(--green); }
+.login-page input { border-radius: .65rem; font-weight: 400; padding: .75rem; }
+.login-page input:disabled { background: #fafaf8; opacity: 1; }
+.login-page label { font-size: .92rem; font-weight: 600; }
+.login-page label input { font-size: 1rem; }
+.login-page fieldset { margin-block: 1.2rem .75rem; gap: 1rem; }
+.login-page button[type=submit] { min-height: 3.1rem; font-weight: 650; border-radius: .65rem; }
+.login-page button[type=submit]:disabled { opacity: 1; background: #46675e; cursor: not-allowed; }
+.login-page button[type=submit]:enabled:hover { background: #16614e; }
+.login-page .form-status:not(:empty) { font-size: .88rem; color: #654810; background: #fef5de; text-align: center; }
+.login-page .account-switch { font-size: .94rem; }
+.login-page .account-switch a { font-weight: 700; }
+#login-session-notice { padding: .65rem .8rem; border-radius: .5rem; background: #f9e8e7; color: #842b30; }
+#signup-preview { font-size: .84rem; }
+@media (max-width: 53.99rem) {
+  .login-page .layout { padding-bottom: 1.5rem; }
+  .login-page .login-identity { padding-top: 1rem; }
+  .login-page .account-page { margin-top: -1.2rem; }
+  .login-page:has(#buat-akun:not([hidden])) .login-identity { padding-bottom: 1.8rem; background-image: none; }
+}
+@media (min-width: 54rem) {
+  .login-page .layout { padding: 2rem; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100dvh; place-items: center; }
+  .login-page .page-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 67rem);
+    min-height: min(43rem, 92dvh);
+    background: white;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 4rem #12473718;
+  }
+  .login-page .login-identity {
+    padding: 3rem 1rem clamp(13rem, 24vw, 17rem);
+    align-content: center;
+    background-size: 100% clamp(13rem, 24vw, 17rem);
+  }
+  .login-logo { width: 6.5rem; margin-bottom: .8rem; }
+  .login-organization { font-size: 1.05rem; margin-block: .55rem; }
+  .login-event { margin-top: 1.2rem; font-size: .88rem; }
+  .login-location { font-size: 1.3rem; }
+  .login-page .account-page {
+    width: 100%;
+    max-width: 29rem;
+    margin: auto;
+    padding: 2.2rem;
+    box-shadow: none;
+    border: 0;
+  }
+  .login-page h1 { font-size: 2.25rem; }
+}
+.login-password { position: relative; }
+.login-password input { padding-inline-end: 3rem; }
+.login-form .login-password-toggle {
+  cursor: pointer;
+  position: absolute;
+  inset: auto .1rem .1rem auto;
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  min-height: 2.65rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+  color: var(--muted);
+}
+.login-password-toggle:hover { color: var(--green); background: #e7f1e9; }
+.login-install { display: flex; justify-content: center; margin-inline: 1rem; }
+.login-install .login-install-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .85rem;
+  min-height: 2.65rem;
+  border-color: #a9c5b4;
+  background: transparent;
+  color: var(--green);
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.login-install .login-install-button:hover { background: #e7f1e9; }
+.login-install .login-install-button[hidden] { display: none; }
+.login-install-instructions { margin: .8rem 0 0; padding-inline-start: 1.2rem; }
+.login-install-instructions li + li { margin-top: .6rem; }
+.login-credit { margin: 1.15rem 1rem 0; color: var(--muted); text-align: center; font-size: .78rem; }
+.login-credit a { font-weight: 650; }
+.login-credit p { display: inline; }
+
+.signup-success h2 { color: var(--green); font-size: 1.35rem; }
+.signup-success p { margin: .5rem 0 1rem; overflow-wrap: anywhere; }
+.signup-success .button { width: 100%; min-height: 2.8rem; font-weight: 700; cursor: pointer; }

@@ -1,0 +1,24 @@
+.report-buttons,.matrix-actions {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.report-buttons .button,.matrix-actions .button {cursor:pointer;text-decoration:none;border-radius:.7rem;font-weight:600}
+.matrix-actions a {margin-right:auto;color:var(--green)}
+#matrix-refresh {background:#eef5ef;color:var(--green)}
+#tabel-drh [hidden] {display:none!important}
+#matrix-message {margin:1rem 0;color:var(--muted);font-size:.9rem}
+body:has(#tabel-drh:not([hidden])) .layout {display:block;width:96%;max-width:110rem}
+body:has(#tabel-drh:not([hidden])) .navigation {display:none}
+#matrix-scroll {overflow:auto;position:relative;max-height:65vh;border-radius:.8rem;border:1px solid var(--line);margin-bottom:.75rem}
+#matrix-scroll:empty {display:none}
+#matrix-scroll table {border-spacing:0;font-size:.88rem;line-height:1.45}
+#matrix-scroll :is(th,td) {min-width:15rem;max-width:22rem;padding:.8rem;text-align:left;border-right:1px solid #dbe6e0;border-bottom:1px solid #dbe6e0;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}
+#matrix-scroll tr>:first-child {position:sticky;left:0;min-width:clamp(7rem,28vw,12rem);max-width:12rem;z-index:1}
+#matrix-scroll tbody th {background:#eaf3ed;color:var(--green)}
+#matrix-scroll tbody tr:nth-child(even) {background:#f7f9f7}
+#matrix-scroll tbody tr:hover {background:#fff6df}
+#matrix-scroll thead th {position:sticky;top:0;z-index:2;color:white;background:var(--green)}
+#matrix-scroll thead th:first-child {z-index:3}
+@media(max-width:40rem) {
+  #matrix-search {grid-column:1/-1}
+  #matrix-scroll :is(th,td) {min-width:11rem;padding:.6rem;font-size:.8rem}
+  #tabel-drh .member-feature-heading {margin-inline:0}
+}
+@media print {body:has(#tabel-drh:not([hidden])) > * {display:none!important}}

@@ -1,0 +1,88 @@
+#absensi [hidden] {display:none!important}
+#absensi :is(input:not([type=checkbox]),select) {min-width:0;width:100%;border:1px solid #bdcec5;border-radius:.5rem;padding:.65rem;font:inherit;color:inherit;background:white}
+#absensi .button {cursor:pointer;font-size:.9rem}
+#absensi :is(h2,h3,p) {margin:.55rem 0;overflow-wrap:anywhere}
+#absensi h3 {font-size:1.04rem}
+#absensi small {color:var(--muted)}
+#att-message:not(:empty) {background:#fff3d6;color:#654411;padding:.7rem;border-radius:.6rem}
+.att-actions,.att-times {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:.7rem 0}
+.att-times label {flex:1;min-width:7rem}
+#att-editor {border:0;color:var(--ink);border-radius:1rem;width:min(94%,30rem)}
+#att-editor::backdrop {background:#03261db3}
+#att-editor label {display:block;margin-top:.65rem}
+#att-body video {display:block;width:min(100%,28rem);margin:1rem auto;border-radius:1rem}
+#qr-sheets {display:none}
+@media print {
+  body:has(#absensi:not([hidden])) > :not(#qr-sheets) {display:none!important}
+  #qr-sheets {display:block;text-align:center;overflow-wrap:anywhere}
+  #qr-sheets article {break-after:page;break-inside:avoid;padding-top:15mm}
+  #qr-sheets article:last-child {break-after:auto}
+  #qr-sheets canvas {width:135mm;max-width:100%;image-rendering:pixelated}
+}
+
+#absensi .member-feature-heading {
+  background:linear-gradient(100deg,#063c32 5%,#073e34dd 43%,#073e3412),url('../images/wonosobo.svg') right bottom/auto 100% no-repeat,#073e34;
+  padding:1rem clamp(1rem,4vw,2rem) 3.25rem;
+  border-radius:1.35rem;
+}
+#absensi .member-feature-heading::after {display:none}
+#absensi .member-feature-heading p {color:#ffdc98;font-size:.87rem;margin:.4rem 0 0;font-weight:600}
+#att-title {font-family:Georgia,serif;font-size:clamp(1.65rem,5.8vw,2.5rem);letter-spacing:-.035em}
+.att-nav,.att-top,.att-stats,.att-tools,.att-day,.att-staff,.att-top strong,#att-refresh {
+  display:flex;align-items:center;gap:.5rem
+}
+.att-nav,.att-stats,.att-top {justify-content:space-between;flex-wrap:wrap}
+.att-nav {margin-bottom:1rem}
+.att-nav a,#att-refresh {font:600 .82rem system-ui;color:white;text-decoration:none;cursor:pointer}
+.att-nav a {padding:.7rem 0}
+#att-refresh {border:1px solid #ffffff45;border-radius:2rem;background:#073e3499;padding:.65rem .85rem}
+#absensi .icon {width:1.05rem;height:1.05rem;flex:none}
+.att-content {position:relative;margin:-2rem clamp(.5rem,2vw,1.3rem) 1rem;min-width:0}
+#att-message:not(:empty),.att-entry,.att-panel,#att-body>select,#att-body>input,.att-empty {
+  background:white;border:1px solid #dbe5de;box-shadow:0 4px 14px #123f3009;
+  border-radius:1.1rem;padding:clamp(.95rem,3vw,1.35rem);overflow-wrap:anywhere
+}
+#att-message:not(:empty) {background:#fff6db;border-color:#ebd9a8}
+#att-message:empty {display:none}
+#att-body:has(>select) {padding:1rem;background:white;border-radius:1rem}
+#att-body>select,#att-body>input {box-shadow:none}
+.att-entry {margin-top:.8rem}
+.att-tools {gap:.65rem;flex-wrap:wrap}
+#absensi .button {
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.8rem;
+  border-radius:.8rem;font-size:.88rem;font-weight:650;padding:.65rem .9rem;
+  text-decoration:none;transition:background .15s
+}
+.att-tools .button {flex:1 1 auto}
+#absensi .att-secondary,#att-cancel {color:var(--green);border-color:#cbdcd4;background:#f7faf8}
+#absensi .button:hover {background:#15624f;color:white}
+#absensi .att-day {margin:1.65rem 0 .85rem;color:var(--green);font-size:.98rem;line-height:1.35}
+.att-day::after {content:"";height:1px;flex:1;background:#cddad2;margin-left:.4rem}
+.att-top strong {font-size:.87rem;color:var(--green);font-variant-numeric:tabular-nums}
+.att-badge {display:inline-flex;align-items:center;gap:.4rem;font-weight:650;font-size:.75rem;padding:.32rem .68rem;border-radius:2rem;color:#126147;background:#e4f4eb}
+.att-badge::before {content:"";width:.4rem;height:.4rem;border-radius:50%;background:currentColor}
+.att-badge.pending {color:#8a5106;background:#fff1d4}
+.att-badge.optional {color:#535e5c;background:#eef1ef}
+#absensi .att-entry h3 {font-size:1.15rem;line-height:1.35;margin:.8rem 0 .38rem;color:#103a31;letter-spacing:-.015em}
+#absensi .att-staff {color:#51645d;font-size:.9rem;margin:0}
+.att-entry .att-tools {border-top:1px solid #e5ede8;margin-top:1rem;padding-top:1rem}
+.att-stats {color:var(--green)}
+.att-stats b {font-size:1.35rem}
+.att-panel progress {display:block;width:100%;height:.55rem;border:0;border-radius:1rem;overflow:hidden;background:#e7ede8;accent-color:#117154;margin:.6rem 0}
+.att-panel progress::-webkit-progress-bar {background:#e7ede8}
+.att-panel progress::-webkit-progress-value {background:#117154;border-radius:1rem}
+.att-caption {color:var(--muted);font-size:.84rem;margin-bottom:1rem}
+#att-form input[type=checkbox] {width:1.2rem;height:1.2rem;accent-color:var(--green)}
+#att-form label:has([type=checkbox]) {display:flex;align-items:center}
+@media(min-width:43rem) {
+  .att-entry .att-tools {justify-content:flex-end}
+  .att-entry .button {flex:0 1 auto;min-width:7.5rem}
+}
+@media(max-width:30rem) {
+  .att-content {margin-inline:.35rem}
+  #absensi .button {font-size:.81rem;padding:.6rem .55rem}
+  .att-tools {gap:.45rem}
+  .att-top strong {font-size:.81rem;gap:.35rem}
+  .att-badge {font-size:.7rem;padding:.3rem .55rem}
+  #absensi .member-feature-heading {background-size:auto,100% 100%}
+}

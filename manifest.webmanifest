@@ -1,0 +1,16 @@
+{
+  "name": "Melati Madya",
+  "short_name": "Melati Madya",
+  "description": "Baitul Arqam Madya di Wonosobo, Pimpinan Wilayah Pemuda Muhammadiyah Jawa Tengah",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ec",
+  "theme_color": "#073e34",
+  "icons": [
+    { "src": "./assets/icons/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light;
+  --green: #073e34;
+  --red: #9f3438;
+  --paper: #f7f5ec;
+  --ink: #182922;
+  --muted: #485b51;
+  --line: #d9e1da;
+  font-family: system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.55; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.container { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.header { background: white; border-bottom: 1px solid var(--line); }
+.header-row { display: flex; align-items: center; gap: .75rem; min-height: 4rem; justify-content: space-between; flex-wrap: wrap; padding-block: .5rem; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+.brand-icon { display: block; flex: none; width: 1.875rem; height: 1.875rem; border: 1px solid #d8e9de; border-radius: .48rem; background: white; }
+.button { display: inline-block; padding: .55rem .9rem; border: 1px solid transparent; border-radius: .5rem; background: var(--green); color: white; text-decoration: none; font: inherit; }
+.button:disabled { opacity: .65; }
+.header-logout[hidden] { display: none; }
+@media (max-width: 51.999rem) {
+  .home-page .header-logout { border-color: #ffffff8c; background: transparent; }
+}
+.layout { display: grid; gap: 1rem; padding-block: 1rem 3rem; }
+.navigation { display: none; gap: .25rem; align-content: start; }
+.navigation a { padding: .65rem .75rem; border-radius: .55rem; text-decoration: none; font-weight: 550; }
+.navigation a:hover, .navigation a[aria-current] { background: #e4ede6; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.04em; }
+.panel { padding: 1.25rem; border-radius: .85rem; border: 1px solid var(--line); background: white; }
+.panel p { color: var(--muted); margin-top: .5rem; }
+fieldset { display: grid; gap: .85rem; border: 0; padding: 0; margin: 1.25rem 0; max-width: 30rem; }
+label { display: grid; gap: .3rem; font-weight: 550; }
+input, select { width: 100%; padding: .65rem; border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+
+.member-feature-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.4rem, 5vw, 2rem) clamp(1.15rem, 5vw, 2rem) 3.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(110deg, #073e34 30%, #115846);
+  color: white;
+}
+
+.member-feature-heading::after {
+  position: absolute;
+  z-index: -1;
+  top: 20%;
+  right: -5rem;
+  width: 12rem;
+  height: 9rem;
+  transform: rotate(-30deg);
+  border: 1px solid #b2e2c641;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1rem #b2e2c615, 0 0 0 2rem #b2e2c60c;
+  content: "";
+}
+
+.member-feature-card {
+  position: relative;
+  margin: -1.55rem .55rem 1rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .95rem;
+  background: white;
+  box-shadow: 0 .45rem 1.2rem #073e3414;
+}
+
+@media (max-width: 51.999rem) {
+  .member-feature-page .header { border-bottom-color: #ffffff20; background: linear-gradient(110deg, #073e34, #115846); }
+  .member-feature-page .brand { color: white; }
+  .member-feature-page .header :is(a, button):focus-visible { outline-color: white; }
+  .member-feature-page .header-logout { border-color: #ffffff8c; background: transparent; }
+  .member-feature-page .layout { padding-top: 0; }
+  .member-feature-heading { margin-inline: -1rem; border-radius: 0 0 1.5rem 1.5rem; }
+  .member-feature-card { margin-inline: 0; }
+}
+
+@media (min-width: 52rem) {
+  .layout { grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; padding-top: 2rem; }
+  .navigation { display: grid; }
+}
+
+.app-dialog {
+  width: min(calc(100% - 2rem), 28rem);
+  max-height: calc(100% - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: white;
+  color: var(--ink);
+  overflow: auto;
+}
+.app-dialog::backdrop { background: #102a22a6; }
+.app-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.app-heading h2 { font-size: 1.35rem; }
+.app-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: white;
+  color: var(--green);
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}

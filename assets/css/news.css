@@ -1,0 +1,33 @@
+#pengumuman [hidden],#news-count[hidden] {display:none!important}
+#pengumuman .member-feature-heading {
+  background:linear-gradient(105deg,#063c32,#073e34dd 48%,#073e3430),url('../images/wonosobo.svg') right bottom/auto 100% no-repeat,#073e34;
+}
+#news-heading {font: bold clamp(1.55rem,5vw,2.5rem)/1.2 Georgia,serif;letter-spacing:-.03em}
+#news-heading+p {color:#ffdc98;margin-top:.4rem}
+.news-tools,.news-tags {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.news-tools {margin:.65rem 0}
+.news-tools a {margin-right:auto;color:var(--green)}
+.news-tools .button {font-weight:600;font-size:.86rem;min-height:2.75rem;cursor:pointer;border-radius:.75rem}
+#news-refresh,#news-cancel {background:#edf5ef;color:var(--green)}
+.news-tools .danger {background:#fff0eb;color:var(--red)}
+.news-item,.news-pin {border:1px solid var(--line);border-radius:1rem;margin:.9rem 0;padding:1rem;overflow-wrap:anywhere}
+.news-item summary {cursor:pointer;list-style:none;position:relative;padding-right:1.6rem}
+.news-item summary::-webkit-details-marker {display:none}
+.news-item summary::after {content:'+';position:absolute;right:0;top:0;color:var(--green);font-size:1.4rem}
+.news-item[open] summary::after {content:'−'}
+.news-tags {margin-bottom:.5rem;color:var(--muted);font-size:.82rem}
+.news-tags small,#news-count {background:#eef1ef;padding:.22rem .55rem;border-radius:2rem;font-size:.75rem;font-weight:650}
+.news-tags .live,#news-count {background:#def4e6;color:#095c42}
+.news-tags .important,.news-pin {color:#724409;background:#fff3d9;border-color:#efdaab}
+.news-pin {display:grid;gap:.2rem;text-decoration:none;border-left:4px solid #c38423}
+.news-pin small {font-weight:650}
+.news-item strong,.news-pin strong {font-size:1.07rem;color:var(--green)}
+.news-item p {white-space:pre-wrap;line-height:1.7;margin:.85rem 0}
+.news-item a {color:var(--green);font-weight:600}
+#news-form label {margin-top:.85rem}
+#news-form textarea {font:inherit;color:inherit;border:1px solid var(--line);border-radius:.55rem;resize:vertical;padding:.7rem;min-width:0;width:100%}
+#news-form label:has([type=checkbox]) {display:flex;align-items:center}
+#news-form input[type=checkbox] {width:1.2rem;height:1.2rem;accent-color:var(--green)}
+#news-form .news-tools {justify-content:flex-end}
+#news-form p,#news-message:not(:empty) {margin:.85rem 0;padding:.7rem;background:#f0f6ef;border-radius:.7rem}
+#news-form p:empty {display:none}

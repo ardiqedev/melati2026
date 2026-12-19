@@ -1,0 +1,52 @@
+.drh-print-tools {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.drh-print-tools a {color:var(--green);padding:.5rem}
+.drh-print-tools .button {cursor:pointer;font-weight:600;font-size:.9rem;border-radius:.7rem}
+#drh-reload {background:#ecf5ef;color:var(--green)}
+#drh-print-status {margin:.8rem 0 .3rem;font-weight:600}
+.drh-paper:empty {display:none}
+.drh-paper {background:white;color:#172f28;padding:clamp(.8rem,3vw,2rem);border-radius:1rem;border:1px solid var(--line);font: .93rem/1.4 Arial,sans-serif}
+.drh-paper header {display:flex;justify-content:space-between;align-items:center;gap:.8rem;border-bottom:2px solid #104d40;padding-bottom:.8rem}
+.drh-paper header img {width:23mm;height:30mm;object-fit:contain}
+.drh-paper header small {font-weight:bold;letter-spacing:.08em}
+.drh-paper h2 {font: bold clamp(1.4rem,4vw,2.1rem)/1.15 Georgia,serif;margin:.4rem 0;color:#073e34}
+.drh-paper table {width:100%;border-collapse:collapse;table-layout:fixed;margin-top:1rem}
+.drh-paper :is(th,td) {padding:.4rem;border:1px solid #b9cac4;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.drh-paper thead tr:first-child th {background:#e1eee7;color:#073e34;font-size:1.1em}
+.drh-paper tr>:first-child:not([colspan]) {width:8%;text-align:center}
+.drh-paper tr>:nth-child(2) {width:40%}
+.drh-paper td:last-child {white-space:pre-wrap;color:#101d19}
+@media screen and (max-width:38rem) {
+  .drh-paper {font-size:.87rem}
+  .drh-paper header img {width:4.6rem;height:6.2rem}
+  .drh-paper table,.drh-paper :is(tbody,thead) {display:block}
+  .drh-paper colgroup,.drh-paper thead tr:last-child {display:none}
+  .drh-paper thead th {display:block}
+  .drh-paper tbody tr {display:grid;grid-template-columns:2rem 1fr;border-bottom:1px solid var(--line);padding:.5rem 0}
+  .drh-paper tbody tr td:nth-child(n) {width:auto;border:none;text-align:left;padding:.2rem;font-weight:bold}
+  .drh-paper tbody tr td:last-child {grid-column:2;font-weight:normal}
+}
+@page drh {size:A4 portrait;margin:14mm 15mm}
+@media print {
+  body:has(#cetak-drh:not([hidden])) {page:drh;margin:0;padding:0;background:white}
+  body:has(#cetak-drh:not([hidden])) > :not(main),
+  main:has(#cetak-drh:not([hidden])) > :not(.page-content),
+  .page-content:has(#cetak-drh:not([hidden])) > :not(#cetak-drh),
+  #cetak-drh > :not(.drh-paper) {display:none!important}
+  main.layout:has(#cetak-drh:not([hidden])) {display:block;width:100%;padding:0;margin:0}
+  .drh-paper {border:0;padding:0;font-size:10pt;line-height:1.25;print-color-adjust:exact}
+  .drh-paper header {padding-bottom:3mm}
+  .drh-paper h2 {font-size:22pt}
+  .drh-paper table {margin-top:4mm}
+  .drh-paper :is(th,td) {padding:1.45mm 2mm}
+  .drh-paper tr {break-inside:avoid}
+  .drh-paper table:not(:first-of-type) :is(th,td) {padding:2.2mm 2mm}
+  .drh-paper table:nth-of-type(2),.drh-paper table:nth-of-type(4) {break-before:page}
+}
+
+.individual-drh {display:none}
+@media print {
+  body:has(> .individual-drh) {page:drh;margin:0;padding:0;background:white}
+  body:has(> .individual-drh) > :not(.individual-drh) {display:none!important}
+  body > .individual-drh {display:block!important}
+  #person::backdrop {display:none}
+}
