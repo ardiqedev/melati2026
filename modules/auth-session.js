@@ -1,4 +1,6 @@
 const sessionStorageKey = 'melati-madya.session:' + appConfig.apiUrl.trim();
+const participantKey = 'melati-madya.participant:' + appConfig.apiUrl.trim();
+let sessionTimer;
 const profileSessionStatus = document.querySelector('#session-status');
 const profileLoginLink = document.querySelector('#profile-login');
 const accountLogout = document.querySelector('#account-logout');
@@ -14,22 +16,52 @@ const temporaryNewPassword = document.querySelector('#temporary-password-new');
 const temporaryConfirmPassword = document.querySelector('#temporary-password-confirm');
 const temporaryPasswordStatus = temporaryPasswordForm.querySelector('.form-status');
 
-function readBrowserSession() {
-  try {
-    return sessionStorage.getItem(sessionStorageKey) ?? '';
-  } catch {
-    return '';
-  }
+function tabToken() {
+  try { return sessionStorage.getItem(sessionStorageKey) || ''; }
+  catch { return ''; }
 }
 
-function persistBrowserSession(token) {
+function savedParticipant() {
   try {
-    if (token) sessionStorage.setItem(sessionStorageKey, token);
-    else sessionStorage.removeItem(sessionStorageKey);
-    return true;
-  } catch {
-    return false;
+    const saved = JSON.parse(localStorage.getItem(participantKey));
+    if (!saved) return '';
+    if (/^[a-f0-9]{64}$/.test(saved.token) && saved.until > Date.now()) return saved.token;
+    localStorage.removeItem(participantKey);
+  } catch { /* Penyimpanan browser dibatasi. */ }
+  return '';
+}
+
+function readBrowserSession() {
+  return tabToken() || savedParticipant();
+}
+
+function clearStoredSession(token) {
+  try {
+    if (tabToken() === token) sessionStorage.removeItem(sessionStorageKey);
+  } catch {}
+  try {
+    if (savedParticipant() === token) localStorage.removeItem(participantKey);
+  } catch {}
+}
+
+function rememberSession(token, result) {
+  clearTimeout(sessionTimer);
+  const participant = result.role === 'PESERTA' && !result.mustChangePassword;
+  const until = Date.parse(result.expiresAt);
+  if (Number.isFinite(until)) {
+    sessionTimer = setTimeout(()=>expireBrowserSession(token), Math.max(0,until-Date.now()));
   }
+  if (participant && until>Date.now()) {
+    try {
+      localStorage.setItem(participantKey, JSON.stringify({token,until:Math.min(until,Date.now()+100*3600000)}));
+      if (tabToken()) sessionStorage.removeItem(sessionStorageKey);
+      return true;
+    } catch { /* Gunakan penyimpanan per tab jika penyimpanan lokal gagal. */ }
+  }
+  try {
+    sessionStorage.setItem(sessionStorageKey,token);
+    return !participant;
+  } catch { return false; }
 }
 
 function showHomeGreeting(displayName) {
@@ -59,7 +91,8 @@ function expireBrowserSession(token) {
   if (!token || token !== browserSessionToken) return;
   browserSessionToken = '';
   browserSessionChecking = false;
-  if (readBrowserSession() === token) persistBrowserSession('');
+  clearTimeout(sessionTimer);
+  clearStoredSession(token);
   const message = 'Sesi berakhir. Silakan masuk lagi.';
   loginSessionNotice.textContent = message;
   loginSessionNotice.hidden = false;
@@ -75,9 +108,11 @@ function openBrowserSession(result) {
   browserSessionToken = result.token;
   browserSessionChecking = false;
   loginSessionNotice.hidden = true;
-  const persisted = persistBrowserSession(browserSessionToken);
+  const previous = readBrowserSession();
+  if (previous && previous!==browserSessionToken) clearStoredSession(previous);
+  const persisted = rememberSession(browserSessionToken,result);
   showBrowserSession(result.username, persisted ? '' :
-    'Masuk sebagai ' + result.username + '. Browser ini tidak mengizinkan penyimpanan sesi.',
+    'Masuk sebagai ' + result.username + '. Sesi mungkin tidak tersimpan setelah tab ditutup.',
     result.hasProfile === true, result.role, result.displayName, result.mustChangePassword);
 }
 
@@ -136,6 +171,7 @@ function showSessionUnavailable() {
 
 async function restoreBrowserSession() {
   const token = readBrowserSession();
+  const fromLocal = Boolean(token && !tabToken());
   browserSessionToken = token;
   browserSessionChecking = Boolean(token);
   if (!token) {
@@ -149,6 +185,11 @@ async function restoreBrowserSession() {
     if (browserSessionToken !== token) return;
     browserSessionChecking = false;
     if (result.ok && typeof result.username === 'string') {
+      if (fromLocal && (result.role!=='PESERTA' || result.mustChangePassword || savedParticipant()!==token)) {
+        expireBrowserSession(token);
+        return;
+      }
+      rememberSession(token,result);
       showBrowserSession(result.username, '', result.hasProfile === true, result.role, result.displayName,
         result.mustChangePassword);
     } else {
@@ -171,13 +212,14 @@ accountLogout.addEventListener('click', async () => {
     if (browserSessionToken !== token) return;
     if (!result.ok && result.error !== 'SESSION_INVALID') throw new Error('Logout unavailable');
     browserSessionToken = '';
-    persistBrowserSession('');
+    clearTimeout(sessionTimer);
+    clearStoredSession(token);
     showBrowserSession('', 'Kamu sudah keluar.');
     location.hash = '#masuk';
   } catch {
     if (browserSessionToken === token) {
       expireBrowserSession(token);
-      loginSessionNotice.textContent = 'Kamu sudah keluar dari tab ini. Pencabutan sesi di server belum terkonfirmasi.';
+      loginSessionNotice.textContent = 'Sesi lokal sudah dihapus. Pencabutan sesi di server belum terkonfirmasi.';
     }
   } finally {
     accountLogout.disabled = false;
@@ -185,4 +227,13 @@ accountLogout.addEventListener('click', async () => {
 });
 
 
+window.addEventListener('storage',event=>{
+  if (event.key!==participantKey && event.key!==null) return;
+  if (browserSessionToken && !tabToken() && browserSessionToken!==savedParticipant()) {
+    expireBrowserSession(browserSessionToken);
+  }
+});
+window.addEventListener('pageshow',event=>{
+  if (event.persisted) restoreBrowserSession();
+});
 restoreBrowserSession();
